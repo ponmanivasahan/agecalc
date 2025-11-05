@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGE & TEMPERATURE CALCULATOR</title>
+  <style>
+    body {
+      background-color: black;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    #square,
+    #rec {
+      width: 500px;
+      margin: 30px auto;
+      text-align: center;
+      background-color: whitesmoke;
+      border-radius: 50px;
+      padding: 30px;
+      font-size: 20px;
+      font-style: italic;
+      color: black;
+    }
+
+    input {
+      font-size: 18px;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid gray;
+    }
+
+    button {
+      width: 220px;
+      height: 50px;
+      background-color: aquamarine;
+      border-radius: 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: blueviolet;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 align="center" style="color: aliceblue;">AGE CALCULATOR</h1>
+  <div id="square">
+    <b>AGE CALCULATION</b><br><br>
+    <b>Select your birth date:</b><br>
+    <input type="date" id="birthDate"><br><br>
+    <b>enter your input:</b><br>
+    <input type="text" id="manualDate" placeholder="e.g., 2005-07-15"><br><br>
+    <button onclick="calculateAge()">Calculate Your Age</button><br><br>
+    <div id="ageResult" style="font-weight:bold;"></div>
+  </div>
+  <hr>
+  <h1 align="center" style="color: aliceblue;">TEMPERATURE CALCULATOR</h1>
+  <div id="rec">
+    <b>TEMPERATURE CALCULATION</b><br><br>
+    <b>Enter your value:</b><br>
+    <input type="text" id="tempValue" placeholder="Enter value"><br><br>
+    <b>From:</b><br>
+    <input type="radio" name="fromUnit" value="C"> Celsius
+    <input type="radio" name="fromUnit" value="F"> Fahrenheit
+    <input type="radio" name="fromUnit" value="K"> Kelvin<br><br>
+    <b>To:</b><br>
+    <input type="radio" name="toUnit" value="C"> Celsius
+    <input type="radio" name="toUnit" value="F"> Fahrenheit
+    <input type="radio" name="toUnit" value="K"> Kelvin<br><br>
+    <button onclick="convertTemp()">Calculate the Value</button><br><br>
+    <div id="tempResult" style="font-weight:bold;"></div>
+  </div>
+  <script>
+    function calculateAge() {
+      const dateInput = document.getElementById("birthDate").value;
+      const manualInput = document.getElementById("manualDate").value.trim();
+      const result = document.getElementById("ageResult");
+      let birthDateValue = dateInput || manualInput;
+      if (!birthDateValue) {
+        result.innerText = "Please select or enter your birth date!";
+      }
+      const birth = new Date(birthDateValue);
+      if (isNaN(birth)) {
+        result.innerText = " Invalid date format! Use YYYY-MM-DD.";
+      }
+      const today = new Date();
+      if (birth > today) {
+        result.innerText = " Birth date cannot be in the future!";
+      }
+      let years = today.getFullYear() - birth.getFullYear();
+      let months = today.getMonth() - birth.getMonth();
+      let days = today.getDate() - birth.getDate();
+      if (days < 0) {
+        months--;
+        const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+      result.innerText = `You are ${years} years, ${months} months, and ${days} days old.`;
+    }
+    function convertTemp() {
+      const value = parseFloat(document.getElementById("tempValue").value);
+      const fromUnit = document.querySelector('input[name="fromUnit"]:checked');
+      const toUnit = document.querySelector('input[name="toUnit"]:checked');
+      const result = document.getElementById("tempResult");
+      if (isNaN(value) || !fromUnit || !toUnit) {
+        result.innerText = "Please enter a value and select both units.";
+      }
+      let cel;
+      if (fromUnit.value === "C") cel = value;
+      else if (fromUnit.value === "F") cel = (value - 32) * 5 / 9;
+      else if (fromUnit.value === "K") cel = value - 273.15;
+      let res;
+      if (toUnit.value === "C") res = cel;
+      else if (toUnit.value === "F") res = (cel * 9 / 5) + 32;
+      else if (toUnit.value === "K") res = cel + 273.15;
+      result.innerText = `Converted value: ${res.toFixed(2)} ${toUnit.value}`;
+    }
+  </script>
+
+</body>
+</html>
+
